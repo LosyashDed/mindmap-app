@@ -1,0 +1,139 @@
+/* Блок custom-node — кастомный узел React Flow */
+
+.custom-node {
+  position: relative;
+  min-width: 120px;
+  max-width: 240px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--node-default-bg);
+  color: var(--node-default-fg);
+  border: 2px solid var(--node-default-border);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  text-align: center;
+  cursor: grab;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  user-select: none;
+}
+
+.custom-node:active {
+  cursor: grabbing;
+}
+
+.custom-node:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.custom-node__label {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.custom-node__handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: var(--color-accent) !important;
+  border: 2px solid var(--color-bg-elevated) !important;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.custom-node:hover .custom-node__handle,
+.custom-node--selected .custom-node__handle {
+  opacity: 1;
+}
+
+/* Модификаторы формы */
+.custom-node--shape-rectangle {
+  border-radius: 0;
+}
+
+.custom-node--shape-rounded {
+  border-radius: var(--radius-lg);
+}
+
+.custom-node--shape-ellipse {
+  border-radius: 50%;
+  min-width: 140px;
+  padding: var(--space-md) var(--space-xl);
+}
+
+.custom-node--shape-diamond {
+  border-radius: 0;
+  transform: rotate(45deg);
+  min-width: 110px;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+}
+
+.custom-node--shape-diamond .custom-node__label {
+  transform: rotate(-45deg);
+  max-width: 100px;
+}
+
+/* Модификаторы цвета */
+.custom-node--color-default {
+  background: var(--node-default-bg);
+  color: var(--node-default-fg);
+  border-color: var(--node-default-border);
+}
+
+.custom-node--color-blue {
+  background: var(--node-blue-bg);
+  color: var(--node-blue-fg);
+  border-color: var(--node-blue-border);
+}
+
+.custom-node--color-green {
+  background: var(--node-green-bg);
+  color: var(--node-green-fg);
+  border-color: var(--node-green-border);
+}
+
+.custom-node--color-orange {
+  background: var(--node-orange-bg);
+  color: var(--node-orange-fg);
+  border-color: var(--node-orange-border);
+}
+
+.custom-node--color-red {
+  background: var(--node-red-bg);
+  color: var(--node-red-fg);
+  border-color: var(--node-red-border);
+}
+
+.custom-node--color-purple {
+  background: var(--node-purple-bg);
+  color: var(--node-purple-fg);
+  border-color: var(--node-purple-border);
+}
+
+.custom-node--color-gray {
+  background: var(--node-gray-bg);
+  color: var(--node-gray-fg);
+  border-color: var(--node-gray-border);
+}
+
+/* Выделение и поисковая подсветка */
+.custom-node--selected {
+  box-shadow: 0 0 0 3px var(--color-accent), var(--shadow-md);
+}
+
+.custom-node--highlighted {
+  box-shadow: 0 0 0 3px var(--node-search-highlight), 0 0 16px var(--node-search-highlight);
+  animation: pulse-highlight 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-highlight {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--node-search-highlight), 0 0 12px var(--node-search-highlight);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--node-search-highlight), 0 0 22px var(--node-search-highlight);
+  }
+}

@@ -1,0 +1,65 @@
+classDiagram
+    class AppState {
+        +MindMap[] maps
+        +string|null activeMapId
+    }
+
+    class MindMap {
+        +string id
+        +string title
+        +number createdAt
+        +number updatedAt
+        +MindMapNode[] nodes
+        +MindMapEdge[] edges
+    }
+
+    class MindMapNode {
+        +string id
+        +Position position
+        +string type
+        +MindMapNodeData data
+    }
+
+    class MindMapNodeData {
+        +string label
+        +NodeShape shape
+        +NodeColor color
+    }
+
+    class MindMapEdge {
+        +string id
+        +string source
+        +string target
+    }
+
+    class Position {
+        +number x
+        +number y
+    }
+
+    class NodeShape {
+        <<enumeration>>
+        rectangle
+        rounded
+        ellipse
+        diamond
+    }
+
+    class NodeColor {
+        <<enumeration>>
+        default
+        blue
+        green
+        orange
+        red
+        purple
+        gray
+    }
+
+    AppState "1" o-- "*" MindMap : содержит
+    MindMap "1" o-- "*" MindMapNode : содержит
+    MindMap "1" o-- "*" MindMapEdge : содержит
+    MindMapNode "1" *-- "1" MindMapNodeData
+    MindMapNode "1" *-- "1" Position
+    MindMapNodeData ..> NodeShape : использует
+    MindMapNodeData ..> NodeColor : использует

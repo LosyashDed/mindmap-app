@@ -1,0 +1,73 @@
+/* Блок search — строка поиска по узлам */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: 1;
+  max-width: 460px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.15);
+}
+
+.search--disabled {
+  opacity: 0.5;
+}
+
+.search__icon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.search__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: var(--space-xs);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  min-width: 0;
+}
+
+.search__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search__count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.search__nav,
+.search__clear {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.search__nav:hover:not(:disabled),
+.search__clear:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.search__nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

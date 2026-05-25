@@ -1,0 +1,92 @@
+/* Блок mind-map — холст карты знаний на базе React Flow */
+
+.mind-map {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-canvas);
+}
+
+.mind-map .react-flow {
+  background: var(--color-bg-canvas);
+}
+
+.mind-map .react-flow__edge-path {
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+}
+
+.mind-map .react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+.mind-map .react-flow__edge-text {
+  fill: var(--color-text-secondary);
+}
+
+.mind-map__controls {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.mind-map__controls button {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.mind-map__controls button:hover {
+  background: var(--color-bg-hover);
+}
+
+.mind-map__controls button svg {
+  fill: currentColor;
+}
+
+.mind-map__minimap {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.mind-map__minimap .react-flow__minimap-mask {
+  fill: var(--color-bg-modal-backdrop);
+}
+
+.mind-map .react-flow__background {
+  background: var(--color-bg-canvas);
+}
+
+/* Скрываем атрибуцию React Flow Pro полностью */
+.mind-map .react-flow__attribution {
+  display: none;
+}
+
+/* Подсказка в правом верхнем углу холста */
+.mind-map__hint {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 5;
+}
+
+@media (max-width: 767px) {
+  .mind-map__hint {
+    display: none;
+  }
+}

@@ -1,0 +1,294 @@
+/* Блок node-editor — модальное окно редактирования узла */
+
+.node-editor__backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg-modal-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--space-lg);
+  animation: backdrop-in 120ms ease-out;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.node-editor {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: dialog-in 160ms ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    transform: translateY(8px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.node-editor__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.node-editor__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.node-editor__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+}
+
+.node-editor__close:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.node-editor__body {
+  padding: var(--space-lg);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.node-editor__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.node-editor__field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.node-editor__hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.node-editor__textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.node-editor__textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.2);
+}
+
+.node-editor__shapes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.node-editor__shape-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  transition: all var(--transition-fast);
+}
+
+.node-editor__shape-btn:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.node-editor__shape-btn--active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-bg-active);
+}
+
+.node-editor__colors {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-sm);
+}
+
+.node-editor__color-btn {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.node-editor__color-btn:hover {
+  transform: scale(1.1);
+}
+
+.node-editor__color-btn--active {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.25);
+}
+
+.node-editor__color-btn--default {
+  background: var(--node-default-bg);
+  border-color: var(--node-default-border);
+}
+.node-editor__color-btn--blue {
+  background: var(--node-blue-border);
+}
+.node-editor__color-btn--green {
+  background: var(--node-green-border);
+}
+.node-editor__color-btn--orange {
+  background: var(--node-orange-border);
+}
+.node-editor__color-btn--red {
+  background: var(--node-red-border);
+}
+.node-editor__color-btn--purple {
+  background: var(--node-purple-border);
+}
+.node-editor__color-btn--gray {
+  background: var(--node-gray-border);
+}
+
+.node-editor__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-bg);
+}
+
+.node-editor__actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.node-editor__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: var(--font-size-md);
+  transition: background var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.node-editor__btn--primary {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.node-editor__btn--primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.node-editor__btn--secondary {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.node-editor__btn--secondary:hover {
+  background: var(--color-bg-hover);
+}
+
+.node-editor__btn--danger {
+  background: var(--color-danger);
+  color: var(--color-text-inverse);
+}
+
+.node-editor__btn--danger:hover {
+  background: var(--color-danger-hover);
+}
+
+.node-editor__btn--danger-ghost {
+  color: var(--color-danger);
+  border-color: transparent;
+}
+
+.node-editor__btn--danger-ghost:hover {
+  background: rgba(207, 34, 46, 0.08);
+}
+
+.node-editor__confirm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.node-editor__confirm-text {
+  margin-right: auto;
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .node-editor {
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+  .node-editor__backdrop {
+    padding: 0;
+  }
+}

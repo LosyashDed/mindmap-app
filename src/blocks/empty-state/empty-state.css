@@ -1,0 +1,62 @@
+/* Блок empty-state — пустое состояние */
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+  text-align: center;
+  background: var(--color-bg-canvas);
+  gap: var(--space-md);
+}
+
+.empty-state__illustration {
+  width: 240px;
+  max-width: 60vw;
+  margin-bottom: var(--space-md);
+}
+
+.empty-state__illustration svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.empty-state__title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.empty-state__description {
+  margin: 0;
+  max-width: 460px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+}
+
+.empty-state__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  margin-top: var(--space-sm);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.empty-state__action:hover {
+  background: var(--color-accent-hover);
+}
+
+.empty-state__action:active {
+  transform: scale(0.97);
+}

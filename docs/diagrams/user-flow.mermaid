@@ -1,0 +1,39 @@
+flowchart TD
+    Start([Пользователь открывает приложение])
+    LoadState{Есть<br/>сохранённое<br/>состояние?}
+    LoadDemo[Загружается демо-карта<br/>«Python» с 5 узлами]
+    LoadStored[Восстанавливается<br/>последнее состояние]
+    EmptyCheck{Есть<br/>хотя бы одна<br/>карта?}
+    Empty[Показывается<br/>EmptyState]
+    CreateFirst[Клик «Создать<br/>первую карту»]
+    Main[Основной интерфейс:<br/>Sidebar + Topbar + Холст]
+    Action{Действие<br/>пользователя}
+
+    AddNode[Двойной клик<br/>по холсту →<br/>новый узел]
+    EditNode[Двойной клик по узлу →<br/>NodeEditor:<br/>текст / форма / цвет]
+    Connect[Перетащить с handle<br/>на handle → связь]
+    Move[Перетащить узел →<br/>новая позиция]
+    Search[Ввести запрос<br/>в поиск → подсветка<br/>и центрирование]
+    NewMap[«+ Новая карта» →<br/>создаётся пустая,<br/>становится активной]
+    Switch[Клик по карте<br/>в Sidebar → переключение]
+    Theme[Клик ☀/☾ →<br/>смена темы]
+    Export[«Экспорт» →<br/>PNG или JSON]
+    Import[«Импорт» →<br/>выбор JSON-файла]
+    Persist[(localStorage<br/>обновляется<br/>автоматически)]
+
+    Start --> LoadState
+    LoadState -->|нет| LoadDemo --> EmptyCheck
+    LoadState -->|да| LoadStored --> EmptyCheck
+    EmptyCheck -->|нет| Empty --> CreateFirst --> Main
+    EmptyCheck -->|да| Main
+    Main --> Action
+    Action --> AddNode --> Persist --> Main
+    Action --> EditNode --> Persist --> Main
+    Action --> Connect --> Persist --> Main
+    Action --> Move --> Persist --> Main
+    Action --> Search --> Main
+    Action --> NewMap --> Persist --> Main
+    Action --> Switch --> Persist --> Main
+    Action --> Theme --> Persist --> Main
+    Action --> Export
+    Action --> Import --> Persist --> Main

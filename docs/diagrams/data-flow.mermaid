@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor User as Пользователь
+    participant UI as React-компонент
+    participant Store as Zustand-стор
+    participant LS as localStorage
+    participant RF as React Flow
+
+    User->>UI: Действие<br/>(клик/драг/ввод)
+    UI->>Store: Вызов action<br/>(addNode, renameMap…)
+    Store->>Store: set() обновляет state
+    Store-->>UI: Подписчики получают<br/>новое состояние
+    UI->>RF: Перерисовка узлов/связей
+    RF-->>User: Обновлённый UI
+
+    Note over Store,LS: Параллельно
+    Store->>LS: subscribe() сохраняет<br/>state в JSON
+
+    Note over User,RF: При следующем запуске
+    LS->>Store: loadState()<br/>восстанавливает state
+    Store-->>UI: Initial state
+    UI-->>User: Готовое приложение

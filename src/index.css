@@ -1,0 +1,228 @@
+/**
+ * Глобальные стили приложения mindmap-app.
+ *
+ * - Определяет CSS-переменные тем (светлой и тёмной)
+ * - Описывает базовые сбросы и типографику
+ * - Палитра цветов узлов задаётся как набор CSS-кастомных свойств
+ *   и используется в БЭМ-модификаторах custom-node--color-*
+ */
+
+/* Светлая тема (по умолчанию) */
+:root,
+[data-theme='light'] {
+  --color-bg: #f6f8fa;
+  --color-bg-elevated: #ffffff;
+  --color-bg-canvas: #fafbfc;
+  --color-bg-hover: #eaeef2;
+  --color-bg-active: #ddf4ff;
+  --color-bg-modal-backdrop: rgba(15, 17, 21, 0.45);
+
+  --color-text-primary: #1f2328;
+  --color-text-secondary: #59636e;
+  --color-text-muted: #818b98;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #d1d9e0;
+  --color-border-strong: #afb8c1;
+  --color-divider: #eaeef2;
+
+  --color-accent: #1f6feb;
+  --color-accent-hover: #1858c4;
+  --color-danger: #d1242f;
+  --color-danger-hover: #a40e1c;
+  --color-warning: #bf8700;
+  --color-success: #1a7f37;
+
+  /* Цвета узлов карты — фон + текст */
+  --node-default-bg: #ffffff;
+  --node-default-fg: #1f2328;
+  --node-default-border: #d1d9e0;
+
+  --node-blue-bg: #ddf4ff;
+  --node-blue-fg: #0969da;
+  --node-blue-border: #54aeff;
+
+  --node-green-bg: #dafbe1;
+  --node-green-fg: #1a7f37;
+  --node-green-border: #4ac26b;
+
+  --node-orange-bg: #fff1e5;
+  --node-orange-fg: #bc4c00;
+  --node-orange-border: #fdb777;
+
+  --node-red-bg: #ffebe9;
+  --node-red-fg: #cf222e;
+  --node-red-border: #ff8182;
+
+  --node-purple-bg: #fbefff;
+  --node-purple-fg: #8250df;
+  --node-purple-border: #c297ff;
+
+  --node-gray-bg: #eaeef2;
+  --node-gray-fg: #59636e;
+  --node-gray-border: #afb8c1;
+
+  --node-search-highlight: #ffd33d;
+
+  --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.075);
+  --shadow-md: 0 3px 6px rgba(31, 35, 40, 0.12);
+  --shadow-lg: 0 8px 24px rgba(31, 35, 40, 0.18);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+
+  --topbar-height: 56px;
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 56px;
+
+  --transition-fast: 120ms ease-out;
+  --transition-base: 200ms ease-out;
+}
+
+/* Тёмная тема */
+[data-theme='dark'] {
+  --color-bg: #0d1117;
+  --color-bg-elevated: #161b22;
+  --color-bg-canvas: #010409;
+  --color-bg-hover: #1f2630;
+  --color-bg-active: #1c4f8e;
+  --color-bg-modal-backdrop: rgba(1, 4, 9, 0.7);
+
+  --color-text-primary: #f0f6fc;
+  --color-text-secondary: #9198a1;
+  --color-text-muted: #6e7681;
+  --color-text-inverse: #1f2328;
+
+  --color-border: #30363d;
+  --color-border-strong: #484f58;
+  --color-divider: #21262d;
+
+  --color-accent: #4493f8;
+  --color-accent-hover: #79b8ff;
+  --color-danger: #f85149;
+  --color-danger-hover: #ff6a69;
+  --color-warning: #d29922;
+  --color-success: #3fb950;
+
+  --node-default-bg: #21262d;
+  --node-default-fg: #f0f6fc;
+  --node-default-border: #484f58;
+
+  --node-blue-bg: #0c2d6b;
+  --node-blue-fg: #79b8ff;
+  --node-blue-border: #1f6feb;
+
+  --node-green-bg: #0f3722;
+  --node-green-fg: #4ac26b;
+  --node-green-border: #1a7f37;
+
+  --node-orange-bg: #3b2300;
+  --node-orange-fg: #fdb777;
+  --node-orange-border: #bc4c00;
+
+  --node-red-bg: #3c1115;
+  --node-red-fg: #ff8182;
+  --node-red-border: #cf222e;
+
+  --node-purple-bg: #2f1d4a;
+  --node-purple-fg: #c297ff;
+  --node-purple-border: #8250df;
+
+  --node-gray-bg: #21262d;
+  --node-gray-fg: #9198a1;
+  --node-gray-border: #484f58;
+
+  --node-search-highlight: #f0c75e;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Сброс и базовая типографика */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}

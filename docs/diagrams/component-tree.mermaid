@@ -1,0 +1,45 @@
+graph TD
+    Root["#root (index.html)"]
+    Main["main.tsx → StrictMode"]
+    App["App"]
+    Sidebar["Sidebar"]
+    SidebarItem["SidebarItem (× n карт)"]
+    Main2["app__main (div)"]
+    Topbar["Topbar"]
+    SearchBlock["Search"]
+    Theme["ThemeToggle"]
+    Export["ExportMenu (внутри Topbar)"]
+    Import["FileInput (внутри Topbar)"]
+    ClearConfirm["ConfirmDialog (Topbar)"]
+    MindMap["MindMap"]
+    Provider["ReactFlowProvider"]
+    Inner["MindMapInner"]
+    RF["ReactFlow"]
+    Background["Background (dots)"]
+    Controls["Controls"]
+    MiniMap["MiniMap"]
+    CustomNode["CustomNode (× n узлов)"]
+    NodeEditor["NodeEditor (модальное окно)"]
+    Empty["EmptyState"]
+
+    Root --> Main
+    Main --> App
+    App --> Sidebar
+    Sidebar --> SidebarItem
+    App --> Main2
+    Main2 --> Topbar
+    Topbar --> SearchBlock
+    Topbar --> Theme
+    Topbar --> Export
+    Topbar --> Import
+    Topbar --> ClearConfirm
+    Main2 --> MindMap
+    MindMap --> Provider
+    Provider --> Inner
+    Inner --> RF
+    RF --> Background
+    RF --> Controls
+    RF --> MiniMap
+    RF --> CustomNode
+    Inner --> NodeEditor
+    MindMap -.-> Empty

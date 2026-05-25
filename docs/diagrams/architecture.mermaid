@@ -1,0 +1,57 @@
+graph TB
+    subgraph "Браузер"
+        User[Пользователь]
+    end
+
+    subgraph "Приложение mindmap-app"
+        App[App.tsx<br/>корневой компонент]
+        Sidebar[Sidebar<br/>список карт]
+        Topbar[Topbar<br/>панель действий]
+        MindMapBlock[MindMap<br/>холст React Flow]
+        NodeEditor[NodeEditor<br/>модальное окно]
+        Search[Search<br/>строка поиска]
+        ThemeToggle[ThemeToggle<br/>переключатель темы]
+        CustomNode[CustomNode<br/>кастомный узел]
+        EmptyState[EmptyState<br/>пустое состояние]
+    end
+
+    subgraph "Состояние и сервисы"
+        MapsStore[Zustand: mapsStore<br/>карты + действия]
+        ThemeStore[Zustand: themeStore<br/>тема]
+        Storage[storage.ts<br/>localStorage]
+        Export[exportService<br/>PNG / JSON]
+        Import[importService<br/>JSON-валидация]
+    end
+
+    subgraph "Внешние библиотеки"
+        ReactFlow[reactflow]
+        HtmlToImage[html-to-image]
+        Lucide[lucide-react]
+    end
+
+    User --> App
+    App --> Sidebar
+    App --> Topbar
+    App --> MindMapBlock
+    Topbar --> Search
+    Topbar --> ThemeToggle
+    MindMapBlock --> CustomNode
+    MindMapBlock --> NodeEditor
+    MindMapBlock --> EmptyState
+
+    Sidebar -.-> MapsStore
+    Topbar -.-> MapsStore
+    MindMapBlock -.-> MapsStore
+    NodeEditor -.-> MapsStore
+    ThemeToggle -.-> ThemeStore
+
+    MapsStore --> Storage
+    ThemeStore --> Storage
+    Topbar --> Export
+    Topbar --> Import
+    Export --> HtmlToImage
+    MindMapBlock --> ReactFlow
+    CustomNode --> ReactFlow
+    Sidebar --> Lucide
+    Topbar --> Lucide
+    NodeEditor --> Lucide
